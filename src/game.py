@@ -26,6 +26,7 @@ def hasWin(pieces):
 class UltimateTicTacToe:
     def __init__(self):
         self.state = ANY_BOARD << REQUIRED_BOARD_SHIFT
+        self.seen = {}
 
     def _get(self, shift, width):
         # get width number of bits starting at shift from the state

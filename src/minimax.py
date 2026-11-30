@@ -5,6 +5,7 @@ def minimax(board, depth,maximisingPlayer, scoreFunction, alpha, beta):
     col, _ = _minimax(board, depth, maximisingPlayer, scoreFunction, alpha, beta)
     return col
 
+
 def _minimax(game, depth, maximisingPlayer, scoreFunction, alpha, beta):
     validLocations = game.getAvailableMoves()
 
@@ -24,6 +25,18 @@ def _minimax(game, depth, maximisingPlayer, scoreFunction, alpha, beta):
     value = float('-inf') if maximisingPlayer else float('inf')
     best_choice = None
 
+    if game.state in game.seen:
+        best_choice, value, flag = game.seen[game.state]
+        if flag == '':
+            return best_choice, value
+        elif flag == 'alpha':
+            alpha = max(alpha, value)
+        elif flag == 'beta':
+            beta = min(beta, value)
+        if alpha >= beta:
+            return best_choice, value
+        return best_choice, value
+
     for board, square in validLocations:
         prev_state = game.state
         game.makeMove(board, square)
@@ -35,6 +48,7 @@ def _minimax(game, depth, maximisingPlayer, scoreFunction, alpha, beta):
             best_choice = (board, square)
             alpha = max(alpha, value)
             if alpha >= beta:
+                game.seen[game.state] = (best_choice, value, 'alpha')
                 return best_choice, value
 
         elif not maximisingPlayer and newScore <= value:
@@ -42,6 +56,7 @@ def _minimax(game, depth, maximisingPlayer, scoreFunction, alpha, beta):
             best_choice = (board, square)
             beta = min(value, beta)
             if alpha >= beta:
+                game.seen[game.state] = (best_choice, value, 'beta')
                 return best_choice, value
-
+        game.seen[game.state] = (best_choice, value, '')
     return best_choice, value

@@ -16,7 +16,7 @@ if __name__ == "__main__":
     # print("Result:", {0b01: "X wins", 0b10: "O wins", 0b11: "draw"}[game.result])
     
 
-    for n in range(3,9):
+    for n in range(3,81):
         game = Game.UltimateTicTacToe()
 
         while not game.isGameOver():
@@ -27,8 +27,7 @@ if __name__ == "__main__":
             board_index, piece_index = move
             game.makeMove(board_index, piece_index)
 
-            print(f"{"X" if is_x else "O"}: board: {board_index}, square: {piece_index}")
+            # print(f"{"X" if is_x else "O"}: board: {board_index}, square: {piece_index}")
             # print(game)
-
 
         print(f"Winner of game {n} was {game.gameWinner}")
