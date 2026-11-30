@@ -1,6 +1,6 @@
 import random
 
-import game
+import game as Game
 import minimax
 import random
 if __name__ == "__main__":
@@ -15,18 +15,20 @@ if __name__ == "__main__":
     # print(game)
     # print("Result:", {0b01: "X wins", 0b10: "O wins", 0b11: "draw"}[game.result])
     
-    game = game.UltimateTicTacToe()
 
-    while not game.isGameOver():
-        is_x = game.player == 0
-        func = game.h1
-        move = minimax.minimax(game, 4, is_x, func)
+    for n in range(3,9):
+        game = Game.UltimateTicTacToe()
 
-        board_index, piece_index = move
-        game.makeMove(board_index, piece_index)
+        while not game.isGameOver():
+            is_x = game.player == 0
+            func = game.h1 if not is_x else game.h2
+            move = minimax.minimax(game, n, is_x, func, float('-inf'), float('inf'))
 
-        print(f"{"X" if is_x else "O"}: board: {board_index}, square: {piece_index}")
-        print(game)
+            board_index, piece_index = move
+            game.makeMove(board_index, piece_index)
+
+            print(f"{"X" if is_x else "O"}: board: {board_index}, square: {piece_index}")
+            # print(game)
 
 
-    print(f"Winner of the game was {game.gameWinner}")
+        print(f"Winner of game {n} was {game.gameWinner}")
