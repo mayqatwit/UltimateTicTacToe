@@ -1,18 +1,33 @@
 import game
 import random
+
+PRUNING_ENABLED = True
+CACHE_ENABLED = True
+
 # Wrapper to just get move
-def minimax(board, depth,maximisingPlayer, scoreFunction, alpha, beta):
-    col, _ = _minimax(board, depth, maximisingPlayer, scoreFunction, alpha, beta)
+def minimax(board, depth,maximisingPlayer, scoreFunction, alpha, beta, counter):
+    col, _ = _minimax(board, depth, maximisingPlayer, scoreFunction, alpha, beta, counter, shuffle_moves=True)
     return col
 
+def orderMoves(validLocations, game, maximising, scoreFunction):
+    def moveScore(move):
+        prev_state = game.state
+        game.makeMove(move[0],move[1])
+        score = scoreFunction()
+        game.undoMove(prev_state)
+        return score
 
-def _minimax(game, depth, maximisingPlayer, scoreFunction, alpha, beta):
+    return sorted(validLocations, key=moveScore, reverse=maximising)
+
+def _minimax(game, depth, maximisingPlayer, scoreFunction, alpha, beta, counter, shuffle_moves=False):
+    # validLocations = orderMoves(game.getAvailableMoves(), game, maximisingPlayer, scoreFunction)
     validLocations = game.getAvailableMoves()
-
     if len(validLocations) == 0:
         return (None, scoreFunction())
     elif depth == 0:
         return (None, scoreFunction())
+    if shuffle_moves:
+        random.shuffle(validLocations)
 
     result = game.result
     if result == 0b01:
@@ -25,38 +40,44 @@ def _minimax(game, depth, maximisingPlayer, scoreFunction, alpha, beta):
     value = float('-inf') if maximisingPlayer else float('inf')
     best_choice = None
 
-    if game.state in game.seen:
-        best_choice, value, flag = game.seen[game.state]
-        if flag == '':
-            return best_choice, value
-        elif flag == 'alpha':
-            alpha = max(alpha, value)
-        elif flag == 'beta':
-            beta = min(beta, value)
-        if alpha >= beta:
-            return best_choice, value
-        return best_choice, value
+    if CACHE_ENABLED:
+        key = (game.state, scoreFunction)
+        cached = game.seen.get(key)
+        if cached is not None:
+            cachedDepth, cachedChoice, cachedValue, flag = cached
+            if cachedDepth == depth:
+                if (flag == '' or (flag == 'alpha' and cachedValue >= beta)
+                or (flag == 'beta' and cachedValue <= alpha)):
+                    return cachedChoice, cachedValue
+
+            validLocations.remove(cachedChoice)
+            validLocations.insert(0, cachedChoice)
+
+    startAlpha, startBeta = alpha, beta
 
     for board, square in validLocations:
         prev_state = game.state
         game.makeMove(board, square)
-        newScore = _minimax(game, depth - 1, not maximisingPlayer, scoreFunction, alpha, beta)[1]
+        newScore = _minimax(game, depth - 1, not maximisingPlayer, scoreFunction, alpha, beta, counter)[1]
         game.undoMove(prev_state)
+        counter.states += 1
 
-        if maximisingPlayer and newScore >= value:
+        if maximisingPlayer and (best_choice is None or newScore > value):
             value = newScore
             best_choice = (board, square)
             alpha = max(alpha, value)
-            if alpha >= beta:
-                game.seen[game.state] = (best_choice, value, 'alpha')
-                return best_choice, value
 
-        elif not maximisingPlayer and newScore <= value:
+        elif not maximisingPlayer and (best_choice is None or newScore < value):
             value = newScore
             best_choice = (board, square)
             beta = min(value, beta)
-            if alpha >= beta:
-                game.seen[game.state] = (best_choice, value, 'beta')
-                return best_choice, value
-        game.seen[game.state] = (best_choice, value, '')
+        if alpha >= beta and PRUNING_ENABLED:
+            break
+    
+    flag = ''
+    if value <= startAlpha:
+        flag = 'beta'
+    elif value >= startBeta:
+        flag = 'alpha'
+    game.seen[key] = (depth, best_choice, value, flag)
     return best_choice, value
