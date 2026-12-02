@@ -74,10 +74,11 @@ def _minimax(game, depth, maximisingPlayer, scoreFunction, alpha, beta, counter,
         if alpha >= beta and PRUNING_ENABLED:
             break
     
-    flag = ''
-    if value <= startAlpha:
-        flag = 'beta'
-    elif value >= startBeta:
-        flag = 'alpha'
-    game.seen[key] = (depth, best_choice, value, flag)
+    if CACHE_ENABLED:
+        flag = ''
+        if PRUNING_ENABLED and value <= startAlpha:
+            flag = 'beta'
+        elif PRUNING_ENABLED and value >= startBeta:
+            flag = 'alpha'
+        game.seen[key] = (depth, best_choice, value, flag)
     return best_choice, value
