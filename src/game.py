@@ -117,6 +117,16 @@ class UltimateTicTacToe:
         self.state = previous
 
     #heuristics
+    def h0(self):
+        if self.result == DRAW:
+            return 0
+        elif self.result == X_WIN:
+            return float('inf')
+        elif self.result == O_WIN:
+            return float('-inf')
+        else:
+            return random.random() - 0.5
+
     def h1(self):
         if self.result == DRAW:
             return 0
@@ -177,6 +187,16 @@ class UltimateTicTacToe:
                 tally += 2 * (xSum - oSum)
         return tally
 
+
+    def h3(self):
+        score = self.h2()
+        # The previous mover gave the current player a free choice of board.
+        if self.requiredBoard == ANY_BOARD:
+            free_choice_bonus = 64
+            if self.player == X: score += free_choice_bonus  
+            else: score -= free_choice_bonus
+        return score
+
     def __str__(self):
         rows = []
         for bigRow in range(3):
@@ -189,7 +209,7 @@ class UltimateTicTacToe:
                         bit = 1 << (row * 3 + col)
                         cells.append("X" if self.pieces(board, X) & bit else "O" if self.pieces(board, O) & bit else ".")
                     parts.append(" ".join(cells))
-                rows.append(" | ".join(parts))
+                rows.append(" │ ".join(parts))
             if bigRow < 2:
-                rows.append("------+-------+------")
+                rows.append("──────┼───────┼──────")
         return "\n".join(rows) + "\n"
