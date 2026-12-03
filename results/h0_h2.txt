@@ -14,3 +14,7 @@ Player 1: 15 wins (6, h0)
 Player 2: 71 wins (6, h2)
 Draws: 14
 
+Player 1: 13 wins (7, h0)
+Player 2: 71 wins (7, h2)
+Draws: 16
+
