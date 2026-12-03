@@ -1,5 +1,6 @@
 import random
 import time
+from concurrent.futures import ProcessPoolExecutor
 
 import game as Game
 import minimax
@@ -13,10 +14,7 @@ class Counter:
     def __repr__(self):
         return f"Number of states expanded: {self.states}"
 
-if __name__ == "__main__":
-
-    depths = range(2, 6)
-    numGames = 10
+def optimizationTest(depths, numGames):
     configurations = (("Pruning + cache", True, True), ("Cache only", False, True), ("Pruning only", True, False), ("Neither", False, False))
     figure, (statesPlot, movesPlot, timePlot) = plt.subplots(3, 1, sharex=True, figsize=(8, 9), layout="constrained")
 
@@ -32,7 +30,7 @@ if __name__ == "__main__":
             for trial in range(numGames):
                 random.seed(trial)
                 game = Game.UltimateTicTacToe()
-                
+
                 while not game.isGameOver():
                     scoreFunc = game.h1
                     board, square = minimax.minimax(game, depth, game.player == Game.X, scoreFunc, float("-inf"), float("inf"), counter)
@@ -56,4 +54,72 @@ if __name__ == "__main__":
     timePlot.set_ylabel("Seconds per game")
     timePlot.set_yscale("log")
     timePlot.set_xlabel("Depth")
-    figure.savefig("states_vs_depth.png")
+    figure.savefig("results/graphs/states_vs_depth.png")
+
+def heuristicComparison(p1Depth, p2Depth, p1Func, p2Func, numGames):
+    p1Wins, p2Wins, draws = 0, 0, 0
+    for trial in range(numGames):
+        random.seed(trial)
+        game = Game.UltimateTicTacToe()
+        p1Score = p1Func.__get__(game)
+        p2Score = p2Func.__get__(game)
+        while not game.isGameOver():
+            if game.player == Game.X:
+                scoreFunc = p1Score
+                depth = p1Depth
+            else:
+                scoreFunc = p2Score
+                depth = p2Depth
+
+            board, square = minimax.minimax(game, depth, game.player == Game.X, scoreFunc, float("-inf"), float("inf"), Counter())
+            game.makeMove(board, square)
+
+        if game.result == Game.X_WIN:
+            p1Wins += 1
+        elif game.result == Game.O_WIN:
+            p2Wins += 1
+        else:
+            draws += 1
+
+    print(
+        f"Player 1: {p1Wins} wins ({p1Depth}, {p1Func.__name__})\n"
+        f"Player 2: {p2Wins} wins ({p2Depth}, {p2Func.__name__})\n"
+        f"Draws: {draws}\n",
+        flush=True,
+    )
+    return p1Wins, p2Wins, draws
+
+if __name__ == "__main__":
+    # optimizationTest(range(2, 6), 10)
+    heuristics = [
+        Game.UltimateTicTacToe.h0, 
+        Game.UltimateTicTacToe.h1, 
+        Game.UltimateTicTacToe.h2,
+        Game.UltimateTicTacToe.h3, 
+        Game.UltimateTicTacToe.h4, 
+        Game.UltimateTicTacToe.h5
+    ]
+
+    comparisons = [
+        (3, 3, heuristics[4], heuristics[5], 100),
+        (4, 4, heuristics[4], heuristics[5], 100),
+        (5, 5, heuristics[4], heuristics[5], 100),
+        (6, 6, heuristics[4], heuristics[5], 100),
+        (4, 3, heuristics[4], heuristics[5], 100),
+        (5, 3, heuristics[4], heuristics[5], 100),
+        (6, 3, heuristics[4], heuristics[5], 100),
+        (7, 3, heuristics[4], heuristics[5], 100),
+        (8, 3, heuristics[4], heuristics[5], 100),
+    ]
+    baselineComps = [
+        (3, 3, heuristics[4], heuristics[5], 100),
+        (4, 4, heuristics[4], heuristics[5], 100),
+        (5, 5, heuristics[4], heuristics[5], 100),
+        (6, 6, heuristics[4], heuristics[5], 100),
+        (8, 8, heuristics[4], heuristics[5], 100),
+        (7, 7, heuristics[4], heuristics[5], 100),
+    ]
+    with ProcessPoolExecutor(max_workers=len(baselineComps)) as executor:
+        results = [executor.submit(heuristicComparison, *comparison) for comparison in baselineComps]
+        for result in results:
+            res = result.result()

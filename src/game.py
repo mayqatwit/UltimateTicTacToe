@@ -118,14 +118,7 @@ class UltimateTicTacToe:
 
     #heuristics
     def h0(self):
-        if self.result == DRAW:
-            return 0
-        elif self.result == X_WIN:
-            return float('inf')
-        elif self.result == O_WIN:
-            return float('-inf')
-        else:
-            return random.random() - 0.5
+        return random.random() - 0.5
 
     def h1(self):
         if self.result == DRAW:
@@ -187,14 +180,82 @@ class UltimateTicTacToe:
                 tally += 2 * (xSum - oSum)
         return tally
 
-
     def h3(self):
         score = self.h2()
         # The previous mover gave the current player a free choice of board.
-        if self.requiredBoard == ANY_BOARD:
-            free_choice_bonus = 64
-            if self.player == X: score += free_choice_bonus  
-            else: score -= free_choice_bonus
+        if self.requiredBoard is None and not self.isGameOver():
+            freeChoiceBonus = 64
+            if self.player == X: score += freeChoiceBonus  
+            else: score -= freeChoiceBonus
+        return score
+
+    def h4(self):
+        score = self.h3()
+        # The previous mover played in the center board.
+        if self.requiredBoard == 4:
+            centerBoardBonus = 32
+            if self.player == X: score += centerBoardBonus  
+            else: score -= centerBoardBonus
+        return score
+    
+    def h5(self):
+        if self.result == DRAW:
+            return 0
+        elif self.result == X_WIN:
+            return float('inf')
+        elif self.result == O_WIN:
+            return float('-inf')
+            
+        # Gather all the outer boards and count wins of each player
+        openBoards = x_won = o_won = 0
+        for board in range(9):
+            result = self.boardResult(board)
+            if result == OPEN:
+                openBoards |= 1 << board
+            elif result == X_WIN:
+                x_won |= 1 << board
+            elif result == O_WIN:
+                o_won |= 1 << board
+
+        playable = openBoards if self.requiredBoard is None else 1 << self.requiredBoard
+        score = self.h2()
+
+        # Loop over both players and score based on their pieces, threats, and winning boards
+        for player, won, sign in ((X, x_won, 1), (O, o_won, -1)):
+            total = 48 * won.bit_count()
+
+            # Count how many lines in the outer board are and how many of those lines are winnable by the player
+            # scaled by how many pieces are in the line
+            winningBoards = 0
+            for line in WIN_LINES:
+                if line & (won | openBoards) != line:
+                    continue
+
+                claimed = (line & won).bit_count()
+                total += (0, 24, 120)[claimed]
+                if claimed == 2:
+                    winningBoards |= line & openBoards
+            
+            for board in range(9):
+                boardBit = 1 << board
+                if not openBoards & boardBit:
+                    continue
+                
+                # count how many lines have two player pieces in a row without a block from an enemy
+                pieces = self.pieces(board, player)
+                opposing = self.pieces(board, player ^ 1)
+                threats = sum((line & pieces).bit_count() == 2 and not line & opposing for line in WIN_LINES)
+                total += 12 * threats
+
+                # There is a winnable line on the outer board and a threat on this inner board
+                if threats and winningBoards & boardBit:
+                    total += 48
+
+                    # The board is also playable for the current player
+                    if self.player == player and playable & boardBit:
+                        total += 512
+
+            score += sign * total
         return score
 
     def __str__(self):

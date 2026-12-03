@@ -1,0 +1,23 @@
+Player 1: 15 wins (3, h0)
+Player 2: 69 wins (3, h1)
+Draws: 16
+
+Player 1: 29 wins (4, h0)
+Player 2: 60 wins (4, h1)
+Draws: 11
+
+Player 1: 16 wins (5, h0)
+Player 2: 67 wins (5, h1)
+Draws: 17
+
+Player 1: 21 wins (6, h0)
+Player 2: 64 wins (6, h1)
+Draws: 15
+
+Player 1: 20 wins (7, h0)
+Player 2: 59 wins (7, h1)
+Draws: 21
+
+Player 1: 23 wins (8, h0)
+Player 2: 70 wins (8, h1)
+Draws: 7
