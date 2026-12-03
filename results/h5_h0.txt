@@ -1,0 +1,23 @@
+Player 1: 100 wins (3, h5)
+Player 2: 0 wins (3, h0)
+Draws: 0
+
+Player 1: 98 wins (4, h5)
+Player 2: 0 wins (4, h0)
+Draws: 2
+
+Player 1: 100 wins (5, h5)
+Player 2: 0 wins (5, h0)
+Draws: 0
+
+Player 1: 99 wins (6, h5)
+Player 2: 0 wins (6, h0)
+Draws: 1
+
+Player 1: 100 wins (7, h5)
+Player 2: 0 wins (7, h0)
+Draws: 0
+
+Player 1: 99 wins (8, h5)
+Player 2: 0 wins (8, h0)
+Draws: 1

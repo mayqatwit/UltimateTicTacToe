@@ -48,6 +48,7 @@ def _minimax(game, depth, maximisingPlayer, scoreFunction, alpha, beta, counter,
             if cachedDepth == depth:
                 if (flag == '' or (flag == 'alpha' and cachedValue >= beta)
                 or (flag == 'beta' and cachedValue <= alpha)):
+                    counter.pruned += 1
                     return cachedChoice, cachedValue
 
             validLocations.remove(cachedChoice)
@@ -72,6 +73,7 @@ def _minimax(game, depth, maximisingPlayer, scoreFunction, alpha, beta, counter,
             best_choice = (board, square)
             beta = min(value, beta)
         if alpha >= beta and PRUNING_ENABLED:
+            counter.pruned += 1
             break
     
     if CACHE_ENABLED:
