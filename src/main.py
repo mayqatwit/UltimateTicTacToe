@@ -124,12 +124,12 @@ if __name__ == "__main__":
         Game.UltimateTicTacToe.h5
     ]
     baselineComps = [
-        (3, 3, heuristics[3], heuristics[5], 100),
-        (4, 4, heuristics[3], heuristics[5], 100),
-        (5, 5, heuristics[3], heuristics[5], 100),
-        (6, 6, heuristics[3], heuristics[5], 100),
-        (7, 7, heuristics[3], heuristics[5], 100),
-        (8, 8, heuristics[3], heuristics[5], 100),
+        (3, 3, heuristics[0], heuristics[2], 100),
+        (4, 4, heuristics[0], heuristics[2], 100),
+        (5, 5, heuristics[0], heuristics[2], 100),
+        (6, 6, heuristics[0], heuristics[2], 100),
+        (7, 7, heuristics[0], heuristics[2], 100),
+        (8, 8, heuristics[0], heuristics[2], 100),
     ]
     with ProcessPoolExecutor(max_workers=len(baselineComps)) as executor:
         results = [executor.submit(heuristicComparison, *comparison) for comparison in baselineComps]
