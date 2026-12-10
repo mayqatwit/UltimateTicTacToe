@@ -8,6 +8,8 @@ import minimax
 
 import matplotlib.pyplot as plt
 
+DEPTH = 5
+
 class Counter:
     def __init__(self):
         self.states = 0
@@ -115,23 +117,38 @@ if __name__ == "__main__":
     #     (7, 3, heuristics[4], heuristics[5], 100),
     #     (8, 3, heuristics[4], heuristics[5], 100),
     # ]
-    heuristics = [
-        Game.UltimateTicTacToe.h0, 
-        Game.UltimateTicTacToe.h1, 
-        Game.UltimateTicTacToe.h2,
-        Game.UltimateTicTacToe.h3, 
-        Game.UltimateTicTacToe.h4, 
-        Game.UltimateTicTacToe.h5
-    ]
-    baselineComps = [
-        (3, 3, heuristics[0], heuristics[2], 100),
-        (4, 4, heuristics[0], heuristics[2], 100),
-        (5, 5, heuristics[0], heuristics[2], 100),
-        (6, 6, heuristics[0], heuristics[2], 100),
-        (7, 7, heuristics[0], heuristics[2], 100),
-        (8, 8, heuristics[0], heuristics[2], 100),
-    ]
-    with ProcessPoolExecutor(max_workers=len(baselineComps)) as executor:
-        results = [executor.submit(heuristicComparison, *comparison) for comparison in baselineComps]
-        for result in results:
-            res = result.result()
+    # heuristics = [
+    #     Game.UltimateTicTacToe.h0, 
+    #     Game.UltimateTicTacToe.h1, 
+    #     Game.UltimateTicTacToe.h2,
+    #     Game.UltimateTicTacToe.h3, 
+    #     Game.UltimateTicTacToe.h4, 
+    #     Game.UltimateTicTacToe.h5
+    # ]
+    # baselineComps = [
+    #     (3, 3, heuristics[0], heuristics[2], 100),
+    #     (4, 4, heuristics[0], heuristics[2], 100),
+    #     (5, 5, heuristics[0], heuristics[2], 100),
+    #     (6, 6, heuristics[0], heuristics[2], 100),
+    #     (7, 7, heuristics[0], heuristics[2], 100),
+    #     (8, 8, heuristics[0], heuristics[2], 100),
+    # ]
+    # with ProcessPoolExecutor(max_workers=len(baselineComps)) as executor:
+    #     results = [executor.submit(heuristicComparison, *comparison) for comparison in baselineComps]
+    #     for result in results:
+    #         res = result.result()
+    game = Game.UltimateTicTacToe()
+    while not game.isGameOver():
+        print(game)
+        if game.player == Game.X:
+            print(game.getAvailableMoves())
+            board, space = input("Enter board and space (e.g. 0 1): ").split()
+            board, space = int(board), int(space)
+            game.makeMove(board, space)
+        else:
+            board, square = minimax.minimax(game, DEPTH, game.player == Game.X, Game.UltimateTicTacToe.h5.__get__(game), float("-inf"), float("inf"), Counter())
+            game.makeMove(board, square)
+    if game.result == Game.X_WIN:
+        print("X wins!")
+    elif game.result == Game.O_WIN:
+        print("O wins!")

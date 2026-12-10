@@ -18,6 +18,6 @@ Player 1: 7 wins (7, h4)
 Player 2: 90 wins (7, h5)
 Draws: 3
 
-Player 1: 4 wins (8, h4)
-Player 2: 94 wins (8, h5)
+Player 1: 0 wins (8, h4)
+Player 2: 98 wins (8, h5)
 Draws: 2

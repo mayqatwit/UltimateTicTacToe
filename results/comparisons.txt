@@ -1,0 +1,61 @@
+Pruning + cache, depth 2, 0.022295s per game
+Pruning + cache, depth 2, 2643.12 states per game
+Pruning + cache, depth 2, 729.59 pruned nodes per game
+Pruning + cache, depth 3, 0.143233s per game
+Pruning + cache, depth 3, 16815.45 states per game
+Pruning + cache, depth 3, 1587.11 pruned nodes per game
+Pruning + cache, depth 4, 0.387002s per game
+Pruning + cache, depth 4, 43401.81 states per game
+Pruning + cache, depth 4, 14046.16 pruned nodes per game
+Pruning + cache, depth 5, 3.104506s per game
+Pruning + cache, depth 5, 327302.79 states per game
+Pruning + cache, depth 5, 38766.32 pruned nodes per game
+Pruning + cache, depth 6, 4.528248s per game
+Pruning + cache, depth 6, 514719.58 states per game
+Pruning + cache, depth 6, 145882.60 pruned nodes per game
+Pruning + cache, depth 7, 28.964696s per game
+Pruning + cache, depth 7, 2531889.29 states per game
+Pruning + cache, depth 7, 406581.09 pruned nodes per game
+Cache only, depth 2, 0.068848s per game
+Cache only, depth 2, 7755.96 states per game
+Cache only, depth 2, 0.00 pruned nodes per game
+Cache only, depth 3, 0.864773s per game
+Cache only, depth 3, 85717.70 states per game
+Cache only, depth 3, 0.00 pruned nodes per game
+Cache only, depth 4, 9.113824s per game
+Cache only, depth 4, 824944.02 states per game
+Cache only, depth 4, 1097.65 pruned nodes per game
+Cache only, depth 5, 170.923422s per game
+Cache only, depth 5, 17727429.28 states per game
+Cache only, depth 5, 143902.96 pruned nodes per game
+Pruning only, depth 2, 0.025056s per game
+Pruning only, depth 2, 2643.10 states per game
+Pruning only, depth 2, 504.12 pruned nodes per game
+Pruning only, depth 3, 0.143568s per game
+Pruning only, depth 3, 16257.33 states per game
+Pruning only, depth 3, 2090.13 pruned nodes per game
+Pruning only, depth 4, 0.607357s per game
+Pruning only, depth 4, 65285.37 states per game
+Pruning only, depth 4, 13816.95 pruned nodes per game
+Pruning only, depth 5, 4.251678s per game
+Pruning only, depth 5, 438273.70 states per game
+Pruning only, depth 5, 62235.78 pruned nodes per game
+Pruning only, depth 6, 9.991264s per game
+Pruning only, depth 6, 1083011.92 states per game
+Pruning only, depth 6, 240313.85 pruned nodes per game
+Pruning only, depth 7, 77.016087s per game
+Pruning only, depth 7, 7921668.48 states per game
+Pruning only, depth 7, 1256834.79 pruned nodes per game
+Neither, depth 2, 0.069251s per game
+Neither, depth 2, 7179.29 states per game
+Neither, depth 2, 0.00 pruned nodes per game
+Neither, depth 3, 0.862420s per game
+Neither, depth 3, 95462.39 states per game
+Neither, depth 3, 0.00 pruned nodes per game
+Neither, depth 4, 11.800520s per game
+Neither, depth 4, 1207237.85 states per game
+Neither, depth 4, 0.00 pruned nodes per game
+Neither, depth 5, 191.286521s per game
+Neither, depth 5, 17796655.21 states per game
+Neither, depth 5, 0.00 pruned nodes per game
+⏎                                                

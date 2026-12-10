@@ -46,8 +46,7 @@ def _minimax(game, depth, maximisingPlayer, scoreFunction, alpha, beta, counter,
         if cached is not None:
             cachedDepth, cachedChoice, cachedValue, flag = cached
             if cachedDepth == depth:
-                if (flag == '' or (flag == 'alpha' and cachedValue >= beta)
-                or (flag == 'beta' and cachedValue <= alpha)):
+                if (flag == '' or (flag == 'alpha' and cachedValue >= beta) or (flag == 'beta' and cachedValue <= alpha)):
                     counter.pruned += 1
                     return cachedChoice, cachedValue
 
